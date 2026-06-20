@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Químicos QF | Anticongelante y Líquido de Frenos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="logo-qf.png" alt="QF Químicos">
+    <h3>Quimicos QF</h3>
+  </div>
+  <div class="nav-links">
+    <a href="#productos">Productos</a>
+    <a href="#por-que">Por qué nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <a href="#contacto" class="nav-cta">Solicitar cotización</a>
+</nav>
+
+<section class="hero" style="border-bottom:1px solid var(--line); padding-top:9vh;">
+  <div>
+    <span class="eyebrow">Venta directa con el proveedor</span>
+    <h1>Anticongelante <span class="hl-green">y</span> líquido de frenos<span class="hl-amber">.</span> Sin intermediarios.</h1>
+    <p class="lead">Hablas directo con Químicos QF. Sin distribuidores, sin sobreprecio, sin esperar — línea completa de anticongelantes y líquido de frenos con ficha técnica real, cotizada según el volumen que necesites.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('contacto').scrollIntoView()">Escribir al empresario</button>
+      <a href="#productos" class="btn-ghost">Ver productos</a>
+    </div>
+  </div>
+
+  <div class="gauge-panel">
+    <div class="panel-label"><span>Vista del producto</span><span class="mono">360°</span></div>
+
+    <div id="viewer-3d-container">
+      <canvas id="viewer-3d-canvas"></canvas>
+      <div class="viewer-hint">Arrastra para girar</div>
+    </div>
+
+    <div class="viewer-controls">
+      <label for="viewer-product-select" class="viewer-label">Producto</label>
+      <select id="viewer-product-select">
+        <optgroup label="Químicos QF">
+          <option value="qf-lpu30">Anticongelante LPU 30% — 1 L</option>
+          <option value="qf-frenos">Líquido de frenos QF LF-3 — 900 mL</option>
+        </optgroup>
+        <optgroup label="W-MAX (maquilado por QF)">
+          <option value="wmax-1l">Anticongelante W-MAX — 1 L</option>
+          <option value="wmax-378l">Anticongelante W-MAX — 3.78 L</option>
+          <option value="wmax-20l">Anticongelante W-MAX — 20 L</option>
+        </optgroup>
+        <optgroup label="Würth (maquilado por QF)">
+          <option value="wurth-1l">Anticongelante Würth — 1 L</option>
+          <option value="wurth-378l">Anticongelante Würth — 3.78 L</option>
+          <option value="wurth-20l">Anticongelante Würth — 20 L</option>
+          <option value="wurth-50l">Anticongelante Würth — 50 L</option>
+        </optgroup>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section id="productos">
+  <div class="section-head">
+    <span class="tag">Catálogo</span>
+    <h2>Línea completa, especificación real.</h2>
+    <p>Cada producto está formulado para una necesidad específica de protección, temperatura o vida útil. Estas son las fichas técnicas reales de cada uno.</p>
+  </div>
+
+  <!-- ===== LÍNEA ANTICONGELANTES ===== -->
+  <div class="line-group">
+    <div class="line-head">
+      <span class="swatch" style="background:linear-gradient(135deg, var(--green), var(--amber), var(--rose));"></span>
+      <h3>Línea Anticongelantes / Refrigerantes</h3>
+      <span class="line-count">7 productos</span>
+    </div>
+
+    <div class="products-grid">
+
+      <div class="product-card pc-green">
+        <div class="bar"></div>
+        <span class="ptag">SCA · Económico</span>
+        <h3>Anticongelante LPU 30%</h3>
+        <div class="product-sub">Verde fluorescente · Listo para usar</div>
+        <p>Anticongelante/antiebullente de circuito cerrado con protección a las seis aleaciones metálicas básicas del motor.</p>
+        <ul class="spec-list">
+          <li>Congelación: -15°C mín.</li>
+          <li>Ebullición: 103°C mín.</li>
+          <li>Cumple NOM-D-254-1987</li>
+          <li>No diluir, listo para usar</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-amber">
+        <div class="bar"></div>
+        <span class="ptag">SCA · Estándar</span>
+        <h3>Anticongelante 50</h3>
+        <div class="product-sub">Amarillo fluorescente · Listo para usar</div>
+        <p>Base monoetilenglicol con inhibidores de corrosión, ideal para uso general en motores a gasolina y diésel.</p>
+        <ul class="spec-list">
+          <li>Congelación: -36°C mín.</li>
+          <li>Ebullición: 107°C mín.</li>
+          <li>Cumple ASTM D-3306 / D-4985</li>
+          <li>Presentación: granel</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-amber">
+        <div class="bar"></div>
+        <span class="ptag">SCA · Concentrado</span>
+        <h3>Anticongelante al 70%</h3>
+        <div class="product-sub">Amarillo fluorescente · Diluir 1:1</div>
+        <p>Versión concentrada para diluir en agua desmineralizada, misma fórmula base que el Anticongelante 50.</p>
+        <ul class="spec-list">
+          <li>Congelación: -47°C mín. (concentrado)</li>
+          <li>Ebullición: 114°C mín.</li>
+          <li>Cumple ASTM D-3306 / D-4985</li>
+          <li>Rinde el doble por diluirse 1:1</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-rose">
+        <div class="bar"></div>
+        <span class="ptag">OAT · Heavy Duty</span>
+        <h3>Anticongelante HD Concentrado</h3>
+        <div class="product-sub">Rosa/Rojo · Concentrado, vida extendida</div>
+        <p>Tecnología de carboxilatos para diésel pesado, sin silicatos, nitritos ni fosfatos. Cambio cada 150,000 km o 5 años.</p>
+        <ul class="spec-list">
+          <li>Congelación: -16°C mín. (concentrado)</li>
+          <li>Ebullición: 173°C mín.</li>
+          <li>Cumple ASTM D-4985 / D-6210</li>
+          <li>Libre de silicatos, nitritos y fosfatos</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-rose">
+        <div class="bar"></div>
+        <span class="ptag">OAT · Heavy Duty</span>
+        <h3>Anticongelante HD Listo para Usar</h3>
+        <div class="product-sub">Rosa/Rojo · Ya diluido</div>
+        <p>Misma tecnología OAT del HD concentrado, ya diluida y lista para usar directo en el sistema de enfriamiento.</p>
+        <ul class="spec-list">
+          <li>Congelación: -36°C mín.</li>
+          <li>Ebullición: 108°C mín.</li>
+          <li>Cumple ASTM D-4985 / D-6210</li>
+          <li>Libre de nitritos y fosfatos</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-rose">
+        <div class="bar"></div>
+        <span class="ptag">NOAT · Vida Extendida</span>
+        <h3>Refrigerante HD Vida Extendida</h3>
+        <div class="product-sub">Rosa/Rojo · Pre-diluido 50/50</div>
+        <p>Tecnología NOAT de última generación. La opción de mayor durabilidad de toda la línea: hasta 750,000 millas.</p>
+        <ul class="spec-list">
+          <li>Congelación: -36°C mín.</li>
+          <li>Ebullición: 128°C mín.</li>
+          <li>Vida útil: 750,000 mi / 1.2M km</li>
+          <li>Cumple ASTM D-3306 / D-4985 / D-6210</li>
+        </ul>
+      </div>
+
+      <div class="product-card pc-amber">
+        <div class="bar"></div>
+        <span class="ptag">SCA · Básico</span>
+        <h3>Coolant al 10%</h3>
+        <div class="product-sub">Amarillo fluorescente · Listo para usar</div>
+        <p>Opción económica para protección mínima requerida, sin diluir, en sistemas de enfriamiento de circuito cerrado.</p>
+        <ul class="spec-list">
+          <li>Congelación: -3°C mín.</li>
+          <li>Ebullición: 101°C mín.</li>
+          <li>Protección básica a 6 aleaciones</li>
+          <li>No diluir, listo para usar</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== LÍNEA FRENOS ===== -->
+  <div class="line-group">
+    <div class="line-head">
+      <span class="swatch" style="background:var(--amber);"></span>
+      <h3>Línea Frenos</h3>
+      <span class="line-count">1 producto</span>
+    </div>
+
+    <div class="cert-row">
+      <div class="cert-badge">
+        <span class="seal">✓</span>
+        <span class="cert-text">Cumple <strong>NOM-113-SCFI-1995</strong></span>
+      </div>
+      <div class="cert-badge">
+        <span class="seal">✓</span>
+        <span class="cert-text">Compatible con sistemas <strong>ABS</strong></span>
+      </div>
+    </div>
+
+    <div class="products-grid" style="grid-template-columns: 1fr;">
+      <div class="product-card pc-amber">
+        <div class="bar"></div>
+        <span class="ptag">Frenos hidráulicos</span>
+        <h3>QF LF-3 / DOT-3</h3>
+        <div class="product-sub">Ligeramente ámbar</div>
+        <p>Formulado con glicoles y glicoéteres enriquecidos con inhibidores de corrosión y oxidación, para sistemas de frenos hidráulicos de disco y tambor, con o sin ABS. También recomendado para sistemas de embrague hidráulico.</p>
+        <ul class="spec-list">
+          <li>Punto de ebullición a reflujo: 205°C</li>
+          <li>Viscosidad a 100°C: 1.7 cSt</li>
+          <li>pH: 7.5 – 11</li>
+          <li>Cambiar cada 6 meses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<section id="por-que">
+  <div class="section-head">
+    <span class="tag">Por qué comprar aquí</span>
+    <h2>Trato directo, sin vueltas.</h2>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="num mono">A</div>
+      <h4>Fabricamos para marcas reconocidas</h4>
+      <p>Químicos QF maquila anticongelante para marcas como Würth y W-MAX. La misma calidad de planta, ahora también con tu propia marca o la nuestra.</p>
+    </div>
+    <div class="why-card">
+      <div class="num mono">B</div>
+      <h4>Línea completa, no solo un producto</h4>
+      <p>7 formulaciones de anticongelante distintas — desde económico hasta vida extendida de 750,000 millas — para que compres exactamente el que tu equipo necesita.</p>
+    </div>
+    <div class="why-card">
+      <div class="num mono">C</div>
+      <h4>Cumplimiento normativo verificado</h4>
+      <p>Cada producto cumple especificaciones ASTM o normas oficiales mexicanas (NOM), con ficha técnica de laboratorio disponible para tu revisión.</p>
+    </div>
+    <div class="why-card">
+      <div class="num mono">D</div>
+      <h4>Contacto directo con el empresario</h4>
+      <p>El formulario llega directo a Químicos QF — no a un distribuidor ni a un call center. Cotización ajustada a tu volumen real.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <span class="eyebrow" style="margin-bottom:18px;">Hablemos</span>
+      <h2>Cuéntanos qué necesitas y te respondemos directo.</h2>
+      <p>Llena el formulario con el producto y la cantidad aproximada. El empresario revisa los mensajes personalmente y te contacta para cerrar el pedido.</p>
+
+      <div class="contact-detail">
+        <div class="ico g">✓</div>
+        <div><div class="label">Respuesta</div><div class="value">Mismo día hábil</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">✓</div>
+        <div><div class="label">Ubicación</div><div class="value">Hda. Jazmines #73-A, Real de Tultepec, Edo. de México</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="ico g">✓</div>
+        <div><div class="label">Teléfono</div><div class="value">58 27 37 45</div></div>
+      </div>
+      <div class="contact-detail">
+        <div class="ico">✓</div>
+        <div><div class="label">Correo</div><div class="value">infoquimicosqf@gmail.com</div></div>
+      </div>
+    </div>
+
+    <!--
+      CONFIGURACIÓN DE ENVÍO POR CORREO (Formspree):
+      1. Crea una cuenta gratis en https://formspree.io con el correo infoquimicosqf@gmail.com
+      2. Crea un nuevo formulario ahí, te dará una URL tipo: https://formspree.io/f/xxxxxxxx
+      3. Reemplaza "TU_ENDPOINT_AQUI" en el atributo action de abajo por esa URL completa
+      4. Formspree pedirá confirmar el correo la primera vez (revisa tu bandeja de entrada)
+    -->
+    <form id="contact-form" action="https://formspree.io/f/xqeorgol" method="POST">
+      <input type="hidden" name="_subject" value="Nueva solicitud de cotización — Químicos QF">
+
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Nombre</label>
+          <input type="text" id="name" name="Nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label for="phone">Teléfono</label>
+          <input type="tel" id="phone" name="Teléfono" required placeholder="55 1234 5678">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="product">¿Qué producto necesitas?</label>
+        <select id="product" name="Producto" required>
+          <option value="">Selecciona una opción</option>
+          <option value="Anticongelante LPU 30%">Anticongelante LPU 30%</option>
+          <option value="Anticongelante 50">Anticongelante 50</option>
+          <option value="Anticongelante al 70% (concentrado)">Anticongelante al 70% (concentrado)</option>
+          <option value="Anticongelante HD Concentrado">Anticongelante HD Concentrado</option>
+          <option value="Anticongelante HD Listo para Usar">Anticongelante HD Listo para Usar</option>
+          <option value="Refrigerante HD Vida Extendida">Refrigerante HD Vida Extendida</option>
+          <option value="Coolant al 10%">Coolant al 10%</option>
+          <option value="Líquido de frenos QF LF-3 / DOT-3">Líquido de frenos QF LF-3 / DOT-3</option>
+          <option value="Varios productos / no estoy seguro">Varios productos / no estoy seguro</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="qty">Cantidad aproximada</label>
+        <input type="text" id="qty" name="Cantidad" placeholder="Ej. 20 litros, 1 tambo, etc.">
+      </div>
+
+      <div class="field">
+        <label for="message">Mensaje (opcional)</label>
+        <textarea id="message" name="Mensaje" placeholder="Detalles adicionales, zona de entrega, frecuencia de compra..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Enviar solicitud</button>
+      <div id="form-status"></div>
+      <p class="form-note">Tus datos se usan únicamente para responder tu cotización.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 Químicos QF. Venta directa de anticongelante y líquido de frenos.</div>
+  <div class="mono" style="color:var(--ink-dim);">Real de Tultepec, Edo. de México</div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
